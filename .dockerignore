@@ -1,0 +1,8 @@
+.git
+.env
+.env.*
+whismoke-data/
+data/
+api/data/
+*.sqlite
+*.sqlite3

@@ -193,3 +193,26 @@ Whismoke Shop/
 La interfaz y la API ya están conectadas, pero esta sigue siendo una práctica
 educativa: el almacén JSON no sustituye a una base de datos para concurrencia y
 crecimiento, y el servidor de desarrollo de PHP no es para producción.
+
+### Desplegar en Dokploy con Docker
+
+En Dokploy, crea una aplicación desde este repositorio y configura:
+
+- **Build Type:** Dockerfile.
+- **Dockerfile:** `Dockerfile`.
+- **Docker Context Path:** `.`.
+- **Puerto del contenedor:** `80`.
+- **Volumen persistente:** monta el volumen en `/var/lib/whismoke`.
+
+Define estas variables en la configuración de entorno de Dokploy antes del
+primer despliegue:
+
+- `WHIS_MOKE_ADMIN_EMAIL`: correo inicial del administrador, por ejemplo
+  `admin@whismoke.es`.
+- `WHIS_MOKE_ADMIN_PASSWORD`: contraseña inicial de al menos 12 caracteres.
+
+El contenedor crea el almacén y las cuentas iniciales solo cuando
+`/var/lib/whismoke/store.json` todavía no existe. Mantén el volumen en los
+despliegues posteriores para conservar cuentas, pedidos, mensajes y cambios de
+inventario. Las credenciales iniciales no se vuelven a aplicar si el almacén ya
+existe. Configura el dominio y HTTPS desde Dokploy.
